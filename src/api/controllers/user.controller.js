@@ -391,6 +391,12 @@ const updateUserRole = async (req, res, next) => {
       });
     }
 
+    if (id === req.user._id.toString()) {
+      return res.status(403).json({
+        message: 'No puedes cambiar tu propio rol'
+      });
+    }
+
     const updatedUser = await User.findByIdAndUpdate(
       id,
       { $set: { role } },
